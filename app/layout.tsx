@@ -37,8 +37,9 @@ export const viewport: Viewport = {
   // debajo del indicador de inicio del iPhone.
   viewportFit: 'cover',
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: 'white' },
-    { media: '(prefers-color-scheme: dark)', color: 'black' },
+    // Mismo tono que --background para que la barra del navegador no corte.
+    { media: '(prefers-color-scheme: light)', color: '#f7f9fb' },
+    { media: '(prefers-color-scheme: dark)', color: '#0a0a0a' },
   ],
 }
 

@@ -52,7 +52,11 @@ export function CartBar({ onOpenCart }: { onOpenCart: () => void }) {
           <span className="flex items-center gap-2">
             <ShoppingCart className="size-5" aria-hidden="true" />
             <span className="font-semibold">Ver mi lista</span>
-            <span className="rounded-full bg-primary-foreground/20 px-2 py-0.5 text-xs font-bold tabular-nums">
+            {/* key: remonta el contador para que "rebote" en cada cambio. */}
+            <span
+              key={totalItems}
+              className="rounded-full bg-primary-foreground/20 px-2 py-0.5 text-xs font-bold tabular-nums motion-safe:animate-bump"
+            >
               {totalItems} u.
             </span>
           </span>

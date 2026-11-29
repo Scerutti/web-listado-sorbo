@@ -34,7 +34,10 @@ export function SiteHeader({ onOpenCart }: { onOpenCart: () => void }) {
           <ShoppingCart className="size-4" aria-hidden="true" />
           <span className="hidden sm:inline">Mi lista</span>
           {totalItems > 0 && (
-            <span className="absolute -right-1.5 -top-1.5 flex min-w-5 items-center justify-center rounded-full bg-primary px-1 text-xs font-bold text-primary-foreground tabular-nums">
+            <span
+              key={totalItems}
+              className="absolute -right-1.5 -top-1.5 flex min-w-5 items-center justify-center rounded-full bg-primary px-1 text-xs font-bold text-primary-foreground tabular-nums motion-safe:animate-bump"
+            >
               {totalItems}
             </span>
           )}
