@@ -1,8 +1,7 @@
 /**
- * Producto tal como lo consume el catálogo. La respuesta del backend trae más
- * campos (`tipoId`, `precioCosto`, `porcentajeGanancia`, `costos`, `soldCount`,
- * timestamps); acá se declaran solo los que la UI usa, porque es una app de
- * solo lectura y los precios llegan ya calculados.
+ * Producto tal como lo devuelve `GET /api/v1/products/catalogo`. Ese endpoint
+ * ya filtra los campos internos (costos, márgenes, unidades vendidas): los
+ * precios llegan calculados y del ranking de ventas solo viene el puesto.
  */
 export interface Product {
   id: string
@@ -12,6 +11,11 @@ export interface Product {
   precioVenta: number
   precioVentaMayorista: number
   stock: number
+  /**
+   * Puesto por unidades vendidas (1 = más vendido). Los empatados comparten
+   * puesto (1, 2, 2, 4). `null` si el producto todavía no tiene ventas.
+   */
+  rankingVentas: number | null
 }
 
 export const PRODUCTS_ENDPOINT = "/api/products"
