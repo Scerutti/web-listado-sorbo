@@ -37,15 +37,25 @@ interface CartContextValue {
   decrement: (id: string) => void
   remove: (id: string) => void
   clear: () => void
+  /** Vuelve a cargar una lista anterior (para "Deshacer" al vaciar). */
+  restore: (items: CartItem[]) => void
 }
 
 const CartContext = createContext<CartContextValue | null>(null)
+
+/** Vibración corta al agregar, donde el navegador la soporta (Safari no). */
+function hapticTap() {
+  if (typeof navigator !== "undefined" && "vibrate" in navigator) {
+    navigator.vibrate(10)
+  }
+}
 
 export function CartProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<CartItem[]>([])
   const [wholesale, setWholesale] = useState(false)
 
   const add = (product: Product) => {
+    hapticTap()
     setItems((prev) => {
       const existing = prev.find((i) => i.product.id === product.id)
       if (existing) {
@@ -62,6 +72,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   }
 
   const increment = (id: string) => {
+    hapticTap()
     setItems((prev) =>
       prev.map((i) =>
         i.product.id === id && i.quantity < i.product.stock
@@ -86,6 +97,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
   }
 
   const clear = () => setItems([])
+
+  const restore = (previous: CartItem[]) => setItems(previous)
 
   const totalItems = useMemo(
     () => items.reduce((sum, i) => sum + i.quantity, 0),
@@ -132,6 +145,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     decrement,
     remove,
     clear,
+    restore,
   }
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>

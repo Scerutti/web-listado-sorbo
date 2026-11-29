@@ -1,18 +1,22 @@
 "use client"
 
-import { useEffect } from "react"
+import { useEffect, useRef, useState } from "react"
 import {
   MessageCircle,
   Minus,
   Plus,
   ShoppingCart,
   Trash2,
+  Undo2,
   X,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { useCart } from "@/components/cart-provider"
+import { useCart, type CartItem } from "@/components/cart-provider"
 import { formatPrice, WHOLESALE_MIN_UNITS } from "@/lib/products"
 import { buildOrderMessage, buildWhatsAppOrderUrl } from "@/lib/whatsapp"
+
+/** Tiempo para deshacer "Vaciar lista". */
+const UNDO_MS = 6000
 
 export function CartPanel({
   open,
@@ -27,6 +31,7 @@ export function CartPanel({
     decrement,
     remove,
     clear,
+    restore,
     unitPrice,
     totalItems,
     totalPrice,
@@ -34,9 +39,22 @@ export function CartPanel({
     unitsMissingForWholesale,
     canCheckout,
   } = useCart()
+  const closeRef = useRef<HTMLButtonElement>(null)
+  // Lo que había antes de "Vaciar lista", para poder deshacerlo un rato.
+  const [cleared, setCleared] = useState<CartItem[] | null>(null)
 
   useEffect(() => {
-    if (!open) return
+    if (cleared === null) return
+    const timer = window.setTimeout(() => setCleared(null), UNDO_MS)
+    return () => window.clearTimeout(timer)
+  }, [cleared])
+
+  useEffect(() => {
+    if (!open) {
+      setCleared(null)
+      return
+    }
+    closeRef.current?.focus()
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose()
     }
@@ -47,6 +65,16 @@ export function CartPanel({
       document.body.style.overflow = ""
     }
   }, [open, onClose])
+
+  const handleClear = () => {
+    setCleared(items)
+    clear()
+  }
+
+  const handleUndo = () => {
+    if (cleared) restore(cleared)
+    setCleared(null)
+  }
 
   const handleContinue = () => {
     if (!canCheckout) return
@@ -73,7 +101,8 @@ export function CartPanel({
       className={
         open ? "fixed inset-0 z-50" : "pointer-events-none fixed inset-0 z-50"
       }
-      aria-hidden={!open}
+      // inert: cerrado, nada del panel recibe foco ni lo leen los lectores.
+      inert={!open}
     >
       {/* Overlay */}
       <div
@@ -88,11 +117,18 @@ export function CartPanel({
         role="dialog"
         aria-modal="true"
         aria-label="Mi lista"
-        className={`absolute inset-y-0 right-0 flex w-full max-w-md flex-col bg-background shadow-xl transition-transform duration-300 ease-out ${
-          open ? "translate-x-0" : "translate-x-full"
+        // Mobile: bottom sheet desde abajo. Desde sm: drawer lateral.
+        className={`absolute inset-x-0 bottom-0 flex h-[90dvh] flex-col overscroll-contain rounded-t-2xl bg-background shadow-xl transition-transform duration-300 ease-out sm:inset-x-auto sm:inset-y-0 sm:right-0 sm:h-auto sm:w-full sm:max-w-md sm:rounded-none ${
+          open
+            ? "translate-y-0 sm:translate-x-0"
+            : "translate-y-full sm:translate-x-full sm:translate-y-0"
         }`}
       >
-        <header className="flex items-center justify-between border-b border-border px-4 py-4">
+        <div
+          className="mx-auto mt-2 h-1.5 w-10 shrink-0 rounded-full bg-border sm:hidden"
+          aria-hidden="true"
+        />
+        <header className="flex items-center justify-between border-b border-border px-4 py-3 sm:py-4">
           <div className="flex items-center gap-2">
             <ShoppingCart className="size-5 text-primary" aria-hidden="true" />
             <h2 className="text-lg font-semibold">Mi lista</h2>
@@ -105,6 +141,8 @@ export function CartPanel({
           <Button
             size="icon"
             variant="ghost"
+            ref={closeRef}
+            className="size-11 sm:size-8"
             onClick={onClose}
             aria-label="Cerrar lista"
           >
@@ -120,17 +158,38 @@ export function CartPanel({
                 aria-hidden="true"
               />
             </span>
-            <p className="font-medium">Tu lista está vacía</p>
-            <p className="text-sm text-muted-foreground">
-              Agregá blends desde el catálogo para verlos acá.
-            </p>
-            <Button variant="outline" onClick={onClose} className="mt-2">
+            {cleared ? (
+              <>
+                <p className="font-medium" role="status">
+                  Vaciaste tu lista
+                </p>
+                <p className="text-sm text-muted-foreground">
+                  ¿Fue sin querer? Podés recuperarla.
+                </p>
+                <Button onClick={handleUndo} className="mt-2 h-11 px-5">
+                  <Undo2 className="size-4" aria-hidden="true" />
+                  Deshacer
+                </Button>
+              </>
+            ) : (
+              <>
+                <p className="font-medium">Tu lista está vacía</p>
+                <p className="text-sm text-muted-foreground">
+                  Agregá blends desde el catálogo para verlos acá.
+                </p>
+              </>
+            )}
+            <Button
+              variant="outline"
+              onClick={onClose}
+              className="mt-2 h-11 px-5"
+            >
               Ver catálogo
             </Button>
           </div>
         ) : (
           <>
-            <ul className="flex-1 divide-y divide-border overflow-y-auto px-4">
+            <ul className="flex-1 divide-y divide-border overflow-y-auto overscroll-contain px-4">
               {items.map(({ product, quantity }) => (
                 <li key={product.id} className="flex gap-3 py-4">
                   <div className="min-w-0 flex-1">
@@ -141,7 +200,7 @@ export function CartPanel({
                       <button
                         type="button"
                         onClick={() => remove(product.id)}
-                        className="shrink-0 text-muted-foreground transition-colors hover:text-destructive"
+                        className="-m-3 flex size-11 shrink-0 items-center justify-center text-muted-foreground transition-colors hover:text-destructive"
                         aria-label={`Eliminar ${product.nombre}`}
                       >
                         <Trash2 className="size-4" aria-hidden="true" />
@@ -155,7 +214,7 @@ export function CartPanel({
                         <Button
                           size="icon"
                           variant="ghost"
-                          className="size-8"
+                          className="size-11 sm:size-8"
                           onClick={() => decrement(product.id)}
                           aria-label={`Quitar una unidad de ${product.nombre}`}
                         >
@@ -167,7 +226,7 @@ export function CartPanel({
                         <Button
                           size="icon"
                           variant="ghost"
-                          className="size-8 disabled:opacity-40"
+                          className="size-11 disabled:opacity-40 sm:size-8"
                           onClick={() => increment(product.id)}
                           disabled={quantity >= product.stock}
                           aria-label={`Agregar una unidad de ${product.nombre}`}
@@ -184,7 +243,7 @@ export function CartPanel({
               ))}
             </ul>
 
-            <footer className="border-t border-border px-4 py-4">
+            <footer className="border-t border-border px-4 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
               <div className="mb-1 flex items-center justify-between text-sm text-muted-foreground">
                 <span>Precios</span>
                 <span>{wholesalePricing ? "Mayorista" : "Minorista"}</span>
@@ -228,8 +287,8 @@ export function CartPanel({
               </Button>
               <button
                 type="button"
-                onClick={clear}
-                className="mt-3 w-full text-center text-sm text-muted-foreground transition-colors hover:text-destructive"
+                onClick={handleClear}
+                className="mt-1 h-11 w-full text-center text-sm text-muted-foreground transition-colors hover:text-destructive"
               >
                 Vaciar lista
               </button>
