@@ -113,8 +113,8 @@ export function ProductCatalog() {
         )
       )}
 
-      {/* Controles: quedan fijos debajo del header al scrollear. */}
-      <div className="sticky top-(--header-h) z-30 -mx-4 flex items-center gap-2 bg-background/90 px-4 py-2 backdrop-blur supports-[backdrop-filter]:bg-background/75 sm:justify-between sm:gap-3">
+      {/* Controles: quedan fijos debajo del header (h-14) al scrollear. */}
+      <div className="sticky top-14 z-30 -mx-4 flex items-center gap-2 bg-background/90 px-4 py-2 backdrop-blur supports-[backdrop-filter]:bg-background/75 sm:justify-between sm:gap-3">
         <div className="relative min-w-0 flex-1 sm:max-w-xs">
           <Search
             className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"

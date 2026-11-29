@@ -8,7 +8,7 @@ export function SiteHeader({ onOpenCart }: { onOpenCart: () => void }) {
   const { totalItems } = useCart()
 
   return (
-    <header className="sticky top-0 z-40 h-(--header-h) border-b border-border bg-background/85 backdrop-blur supports-[backdrop-filter]:bg-background/70">
+    <header className="sticky top-0 z-40 h-14 border-b border-border bg-background/85 backdrop-blur supports-[backdrop-filter]:bg-background/70">
       <div className="mx-auto flex h-full max-w-6xl items-center justify-between gap-3 px-4">
         <div className="flex items-center gap-2.5">
           <Image
@@ -36,7 +36,7 @@ export function SiteHeader({ onOpenCart }: { onOpenCart: () => void }) {
           {totalItems > 0 && (
             <span
               key={totalItems}
-              className="absolute -right-1.5 -top-1.5 flex min-w-5 items-center justify-center rounded-full bg-primary px-1 text-xs font-bold text-primary-foreground tabular-nums motion-safe:animate-bump"
+              className="absolute -right-1 -top-1 flex min-w-5 items-center justify-center rounded-full bg-primary px-1 text-xs font-bold text-primary-foreground tabular-nums motion-safe:animate-bump"
             >
               {totalItems}
             </span>
