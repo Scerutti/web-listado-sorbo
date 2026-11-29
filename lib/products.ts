@@ -20,6 +20,23 @@ export interface Product {
 
 export const PRODUCTS_ENDPOINT = "/api/products"
 
+/** Cantidad de puestos del ranking de ventas que se destacan con el fueguito. */
+export const TOP_SELLERS_LIMIT = 5
+
+/**
+ * Puesto del producto si está dentro del top de más pedidos, o `null`.
+ *
+ * Se usa el puesto que calcula el backend tal cual, sin recalcularlo en el
+ * cliente. Como los empatados comparten puesto (1, 2, 2, 4), se compara contra
+ * el número de puesto y no contra la posición en una lista: así ningún empate
+ * queda cortado y el top puede tener más de `TOP_SELLERS_LIMIT` productos.
+ * Los productos agotados conservan su puesto, pero el catálogo no los muestra.
+ */
+export function topSellerRank(product: Product): number | null {
+  const rank = product.rankingVentas
+  return rank != null && rank >= 1 && rank <= TOP_SELLERS_LIMIT ? rank : null
+}
+
 /**
  * Redondea un monto al centenar más cercano.
  * Analiza el resto de la división por 100: si es < 50 baja al múltiplo de 100

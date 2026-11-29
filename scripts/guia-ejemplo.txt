@@ -1,0 +1,20 @@
+# Ortiga
+Texto de ejemplo: reemplazar por la descripción real de la planta.
+Puede ocupar varias líneas; se respetan los saltos de línea.
+----
+# Manzanilla
+Texto de ejemplo con subtítulos opcionales. Sin subtítulos, todo va a la descripción.
+## Su fuerte
+Texto de ejemplo del punto fuerte.
+## Usos
+- Uso de ejemplo 1
+- Uso de ejemplo 2
+## Preparación
+- Paso de ejemplo
+## Otros usos
+- Otro uso de ejemplo
+## Etiquetas
+digestivo, relajante
+## Alias
+camomila
+----

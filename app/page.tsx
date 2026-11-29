@@ -5,6 +5,9 @@ import { CartProvider } from "@/components/cart-provider"
 import { CartPanel } from "@/components/cart-panel"
 import { ProductCatalog } from "@/components/product-catalog"
 import { SiteHeader } from "@/components/site-header"
+// Asistente deshabilitado hasta tener la guía verificada en
+// data/guia-productos.json (se genera con scripts/txt_to_guia.py).
+// import { ProductAssistant } from "@/components/product-assistant"
 
 export default function Page() {
   const [cartOpen, setCartOpen] = useState(false)
@@ -28,6 +31,8 @@ export default function Page() {
         </main>
 
         <CartPanel open={cartOpen} onClose={() => setCartOpen(false)} />
+
+        {/* <ProductAssistant /> */}
       </div>
     </CartProvider>
   )

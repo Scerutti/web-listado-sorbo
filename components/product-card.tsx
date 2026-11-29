@@ -1,10 +1,12 @@
 "use client"
 
-import { Leaf, Minus, Plus, ShoppingCart } from "lucide-react"
+import { Flame, Leaf, Minus, Plus, ShoppingCart } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { useCart } from "@/components/cart-provider"
+import { cn } from "@/lib/utils"
 import {
   formatPrice,
+  topSellerRank,
   WHOLESALE_MIN_UNITS,
   type Product,
 } from "@/lib/products"
@@ -14,6 +16,7 @@ export function ProductCard({ product }: { product: Product }) {
   const quantity = quantityOf(product.id)
   const lowStock = product.stock <= 5
   const maxed = quantity >= product.stock
+  const rank = topSellerRank(product)
 
   return (
     <article className="flex flex-col overflow-hidden rounded-xl border border-border bg-card shadow-sm transition-shadow hover:shadow-md">
@@ -29,6 +32,19 @@ export function ProductCard({ product }: { product: Product }) {
             <p className="mt-0.5 text-xs capitalize text-muted-foreground">
               {product.tipoNombre}
             </p>
+            {rank !== null && (
+              <span
+                className={cn(
+                  "mt-1.5 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-semibold",
+                  rank === 1
+                    ? "bg-orange-500 text-white"
+                    : "bg-orange-500/10 text-orange-700 dark:text-orange-300",
+                )}
+              >
+                <Flame className="size-3.5" aria-hidden="true" />
+                #{rank} más pedido
+              </span>
+            )}
           </div>
         </div>
         <span

@@ -65,6 +65,11 @@ Correr todo desde la raíz del proyecto.
 - `lib/` — lógica de dominio y utilidades.
   - `products.ts` — tipo `Product`, fetch y **redondeo de precios**.
   - `utils.ts` — `cn()` (clsx + tailwind-merge).
+  - `assistant.ts` — motor del asistente de productos (sin IA, ver abajo).
+- `data/guia-productos.json` — guía de productos que lee el asistente.
+- `scripts/txt_to_guia.py` — genera/combina `data/guia-productos.json` desde un
+  `.txt` (`# Título`, `----` entre productos; formato en `scripts/guia-ejemplo.txt`).
+  Solo biblioteca estándar de Python; lo corre el desarrollador.
 - `public/` — assets estáticos (logo, íconos).
 - Alias de imports: **`@/*` → raíz del proyecto** (definido en `tsconfig.json`).
 
@@ -112,6 +117,24 @@ frontend **no recalcula costos**: solo aplica el redondeo de presentación
 
 El carrito (`cart-provider.tsx`) expone `unitPrice(product)` (elige mayorista o
 minorista según el toggle `wholesale`) y `totalPrice` (suma `unitPrice * quantity`).
+
+### Ranking de ventas (fueguito)
+
+`/products/catalogo` trae `rankingVentas` (1 = más vendido, empatados comparten
+puesto, `null` sin ventas). `topSellerRank(product)` en `lib/products.ts`
+devuelve el puesto si es `<= TOP_SELLERS_LIMIT` (5) y la card muestra
+"🔥 #N más pedido". No recalcular el ranking en el cliente: se usa el puesto
+del backend tal cual, así los empates no se cortan.
+
+### Asistente de productos
+
+`components/product-assistant.tsx` (FAB abajo a la derecha) responde con
+`lib/assistant.ts`, **sin IA**: detecta intención por palabras clave, busca el
+producto (tolera errores de tipeo) o el tema, y arma la respuesta con plantillas
+a partir de `data/guia-productos.json`. Nunca inventa: si la guía no tiene el
+dato, lo dice. Una entrada de la guía se vincula con las presentaciones del
+catálogo por nombre sin peso (`baseProductName`: "Melisa 20g" -> "melisa").
+Está **comentado en `app/page.tsx`** hasta tener la guía verificada.
 
 ## Convenciones
 
