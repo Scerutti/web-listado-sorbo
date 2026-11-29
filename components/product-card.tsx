@@ -96,7 +96,7 @@ export function ProductCard({ product }: { product: Product }) {
 
         {quantity === 0 ? (
           <Button
-            className="h-10 w-full"
+            className="h-11 w-full sm:h-10"
             onClick={() => add(product)}
             aria-label={`Agregar ${product.nombre} a la lista`}
           >
@@ -108,7 +108,7 @@ export function ProductCard({ product }: { product: Product }) {
             <Button
               size="icon"
               variant="ghost"
-              className="size-9"
+              className="size-11 sm:size-9"
               onClick={() => decrement(product.id)}
               aria-label={`Quitar una unidad de ${product.nombre}`}
             >
@@ -123,7 +123,7 @@ export function ProductCard({ product }: { product: Product }) {
             <Button
               size="icon"
               variant="ghost"
-              className="size-9 disabled:opacity-40"
+              className="size-11 disabled:opacity-40 sm:size-9"
               onClick={() => increment(product.id)}
               disabled={maxed}
               aria-label={`Agregar una unidad de ${product.nombre}`}

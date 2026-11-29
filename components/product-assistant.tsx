@@ -34,6 +34,8 @@ type Message =
  */
 export function ProductAssistant() {
   const [open, setOpen] = useState(false)
+  // Con productos en la lista aparece la barra inferior: el FAB sube por encima.
+  const { totalItems } = useCart()
   const [guide, setGuide] = useState<GuideEntry[] | null>(null)
   const [loadError, setLoadError] = useState(false)
   const [messages, setMessages] = useState<Message[]>([])
@@ -117,7 +119,7 @@ export function ProductAssistant() {
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="fixed bottom-4 right-4 z-30 flex size-14 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+          className={`fixed right-4 z-30 flex ${totalItems > 0 ? "bottom-36" : "bottom-4"} size-14 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50`}
           aria-label="Abrir asistente de productos"
         >
           <Sparkles className="size-6" aria-hidden="true" />

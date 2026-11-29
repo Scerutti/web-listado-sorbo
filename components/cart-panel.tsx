@@ -105,6 +105,7 @@ export function CartPanel({
           <Button
             size="icon"
             variant="ghost"
+            className="size-11 sm:size-8"
             onClick={onClose}
             aria-label="Cerrar lista"
           >
@@ -141,7 +142,7 @@ export function CartPanel({
                       <button
                         type="button"
                         onClick={() => remove(product.id)}
-                        className="shrink-0 text-muted-foreground transition-colors hover:text-destructive"
+                        className="-m-3 flex size-11 shrink-0 items-center justify-center text-muted-foreground transition-colors hover:text-destructive"
                         aria-label={`Eliminar ${product.nombre}`}
                       >
                         <Trash2 className="size-4" aria-hidden="true" />
@@ -155,7 +156,7 @@ export function CartPanel({
                         <Button
                           size="icon"
                           variant="ghost"
-                          className="size-8"
+                          className="size-11 sm:size-8"
                           onClick={() => decrement(product.id)}
                           aria-label={`Quitar una unidad de ${product.nombre}`}
                         >
@@ -167,7 +168,7 @@ export function CartPanel({
                         <Button
                           size="icon"
                           variant="ghost"
-                          className="size-8 disabled:opacity-40"
+                          className="size-11 disabled:opacity-40 sm:size-8"
                           onClick={() => increment(product.id)}
                           disabled={quantity >= product.stock}
                           aria-label={`Agregar una unidad de ${product.nombre}`}
@@ -229,7 +230,7 @@ export function CartPanel({
               <button
                 type="button"
                 onClick={clear}
-                className="mt-3 w-full text-center text-sm text-muted-foreground transition-colors hover:text-destructive"
+                className="mt-1 h-11 w-full text-center text-sm text-muted-foreground transition-colors hover:text-destructive"
               >
                 Vaciar lista
               </button>

@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import { CartBar } from "@/components/cart-bar"
 import { CartProvider } from "@/components/cart-provider"
 import { CartPanel } from "@/components/cart-panel"
 import { ProductCatalog } from "@/components/product-catalog"
@@ -17,7 +18,8 @@ export default function Page() {
       <div className="min-h-screen bg-background">
         <SiteHeader onOpenCart={() => setCartOpen(true)} />
 
-        <main className="mx-auto max-w-6xl px-4 py-6 sm:py-8">
+        {/* pb-40: deja lugar para la barra inferior de la lista. */}
+        <main className="mx-auto max-w-6xl px-4 pt-6 pb-40 sm:pt-8">
           <div className="mb-6">
             <h1 className="text-2xl font-bold tracking-tight text-balance sm:text-3xl">
               Nuestros blends
@@ -29,6 +31,8 @@ export default function Page() {
 
           <ProductCatalog />
         </main>
+
+        <CartBar onOpenCart={() => setCartOpen(true)} />
 
         <CartPanel open={cartOpen} onClose={() => setCartOpen(false)} />
 

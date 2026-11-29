@@ -45,32 +45,33 @@ export function ProductCatalog() {
 
   return (
     <section aria-label="Catálogo de productos" className="space-y-4">
-      {/* Controls */}
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="relative flex-1 sm:max-w-xs">
+      {/* Controles: quedan fijos debajo del header al scrollear. */}
+      <div className="sticky top-(--header-h) z-30 -mx-4 flex items-center gap-2 bg-background/90 px-4 py-2 backdrop-blur supports-[backdrop-filter]:bg-background/75 sm:justify-between sm:gap-3">
+        <div className="relative min-w-0 flex-1 sm:max-w-xs">
           <Search
             className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
             aria-hidden="true"
           />
+          {/* text-base en mobile: con menos de 16px iOS hace zoom al enfocar. */}
           <input
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Buscar blend..."
             aria-label="Buscar productos"
-            className="h-10 w-full rounded-lg border border-input bg-card pl-9 pr-3 text-sm outline-none transition-colors placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/40"
+            className="h-11 w-full rounded-lg border border-input bg-card pl-9 pr-3 text-base outline-none transition-colors placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/40 sm:h-10 sm:text-sm"
           />
         </div>
 
         <div
-          className="flex items-center gap-1 rounded-lg border border-border bg-card p-1"
+          className="flex shrink-0 items-center gap-0.5 rounded-lg border border-border bg-card p-0.5"
           role="group"
           aria-label="Tipo de precio"
         >
           <Button
             size="sm"
             variant={wholesale ? "ghost" : "default"}
-            className="h-8 flex-1 sm:flex-none"
+            className="h-10 px-3 text-sm sm:h-8"
             onClick={() => setWholesale(false)}
             aria-pressed={!wholesale}
           >
@@ -79,7 +80,7 @@ export function ProductCatalog() {
           <Button
             size="sm"
             variant={wholesale ? "default" : "ghost"}
-            className="h-8 flex-1 sm:flex-none"
+            className="h-10 px-3 text-sm sm:h-8"
             onClick={() => setWholesale(true)}
             aria-pressed={wholesale}
           >

@@ -8,8 +8,8 @@ export function SiteHeader({ onOpenCart }: { onOpenCart: () => void }) {
   const { totalItems } = useCart()
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background/85 backdrop-blur supports-[backdrop-filter]:bg-background/70">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
+    <header className="sticky top-0 z-40 h-(--header-h) border-b border-border bg-background/85 backdrop-blur supports-[backdrop-filter]:bg-background/70">
+      <div className="mx-auto flex h-full max-w-6xl items-center justify-between gap-3 px-4">
         <div className="flex items-center gap-2.5">
           <Image
             src="/logo.jpg"
@@ -28,7 +28,7 @@ export function SiteHeader({ onOpenCart }: { onOpenCart: () => void }) {
         <button
           type="button"
           onClick={onOpenCart}
-          className="relative flex items-center gap-2 rounded-lg border border-border bg-card px-3 py-2 text-sm font-medium transition-colors hover:bg-muted"
+          className="relative flex h-11 min-w-11 items-center justify-center gap-2 rounded-lg border border-border bg-card px-3 text-sm font-medium transition-colors hover:bg-muted sm:h-10"
           aria-label={`Abrir mi lista, ${totalItems} unidades`}
         >
           <ShoppingCart className="size-4" aria-hidden="true" />
