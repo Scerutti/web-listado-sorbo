@@ -2,7 +2,7 @@ import { NextResponse } from "next/server"
 
 // Endpoint público del catálogo: solo campos visibles para clientes, con
 // `rankingVentas`. No expone soldCount, costos ni márgenes.
-const UPSTREAM = "https://api-sorbo.onrender.com/api/v1/products/catalogo"
+const UPSTREAM = "https://api-sorbo-production.up.railway.app/api/v1/products"
 
 export const revalidate = 60
 
